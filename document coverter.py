@@ -1,6 +1,7 @@
 from docx import Document
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
+from reportlab.lib.utils import simpleSplit
 import pdfplumber
 
 def word_to_pdf(word_file, pdf_file):
@@ -10,12 +11,14 @@ def word_to_pdf(word_file, pdf_file):
     y_position = height - 50  
 
     for para in doc.paragraphs:
-        pdf.drawString(50, y_position, para.text)
-        y_position -= 20  
+        lines = simpleSplit(para.text, "Helvetica", 12, width - 100) or [""]
+        for line in lines:
+            pdf.drawString(50, y_position, line)
+            y_position -= 20  
 
-        if y_position < 50:
-            pdf.showPage()
-            y_position = height - 50
+            if y_position < 50:
+                pdf.showPage()
+                y_position = height - 50
     
     pdf.save()
     print(f"Successfully converted {word_file} to {pdf_file}")
