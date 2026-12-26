@@ -29,6 +29,9 @@ def pdf_to_word(pdf_file, word_file):
             if text:
                 doc.add_paragraph(text)
     
+    if not doc.paragraphs:
+        raise ValueError(f"No text found in {pdf_file}. It may be a scanned PDF, which needs OCR first.")
+
     doc.save(word_file)
     print(f"Successfully converted {pdf_file} to {word_file}")
 
